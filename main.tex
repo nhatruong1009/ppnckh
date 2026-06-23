@@ -1,0 +1,57 @@
+\documentclass[12pt,onecolumn]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{authblk} % For clean author/affiliation formatting
+
+\usepackage[backend=biber,style=numeric,defernumbers=true,sorting=none]{biblatex}
+\addbibresource{references.bib} % make sure this file exists in the project
+
+\title{Final Project Report: Efficient Text-to-Image Models}
+\renewcommand\Authfont{\normalfont\normalsize}
+\renewcommand\Affilfont{\normalfont\small}
+\setlength{\affilsep}{0.5em}
+
+\author{Nhat-Truong Tran}
+\author{Trung-Vinh Truong}
+\author{Thien-Ha Nguyen-Vo}
+\author{Vinh-Hung Truong}
+
+\affil{University of Science (VNUHCM)}
+\affil{Vietnam National University, Ho Chi Minh City, Vietnam}
+\affil{\{25c12014, 25c12015, 25c12020, 25c12023\}@student.hcmus.edu.vn}
+
+\begin{document}
+\fontsize{13}{15}\selectfont
+\maketitle
+
+\begin{center}
+  {\bfseries\fontsize{14}{16}\selectfont Abstract}
+\end{center}
+\begin{center}
+  \begin{minipage}{0.75\textwidth} % change 0.65 to 0.6/0.7 to adjust narrowness
+    \fontsize{13}{15}\selectfont
+    Text-to-image diffusion models have achieved impressive visual quality, yet they still struggle with compositionality, including accurate binding of attributes to objects, spatial relations, and multi-object scene generation. While prompt engineering can partially improve results, it remains insufficient for controlling complex image structure because it operates only at inference-time and does not directly modify the model’s learned generation behavior. In this work, we investigate the role of non-prompt-relative adaptation methods, especially Low-Rank Adaptation (LoRA), as a lightweight mechanism for improving compositional control in diffusion transformer-based models such as PixArt. We argue that compositional failure is not only a problem of prompt formulation, but also a limitation of the model’s internal representation and conditioning pathway. To address this, we propose combining prompt-aware training with compositional hard-negative examples and task-specific LoRA modules that specialize in relational reasoning, object binding, and scene structure. This design enables efficient adaptation without full model retraining while preserving the strong generative capability of the base model. Our approach provides a practical direction for improving image-text alignment in complex prompts and suggests that compositionality can be enhanced through targeted parameter-efficient fine-tuning rather than prompt optimization alone.
+  \end{minipage}
+\end{center}
+
+
+\section{Introduction} % text generate hết, chưa confirm j đâu, nói chung là đi giới thiệu về các hiệu quả đạt được của pixelart + với LoRa, cùng với một số động lực từ phương pháp compositionality, viết sao cho trang absact + introduction hết tầm 2 trang
+The evolution of text to image (T2I) synthesis has been marked by a persistent tension between high fidelity generation and the large computational cost needed to reach it \cite{chen2023pixartalpha}. Traditional models often demand millions of GPU hours, which raises barriers to innovation and increases environmental impact \cite{chen2023pixartalpha}. In response, the \textbf{PIXART-$\alpha$} framework changed the paradigm by splitting the T2I task into three subtasks: learning the dependency of pixels, aligning text and image, and improving esthetics \cite{chen2023pixartalpha}. A key factor for strong \textbf{compositionality}, the ability to bind attributes to objects, model object relations, and handle complex scene logic, is the use of \textbf{high information density data} \cite{chen2023pixartalpha}. Using an auto labeling pipeline (LLaVA) on object rich datasets like SAM, PIXART-$\alpha$ showed better semantic control and outperformed traditional U Net models on benchmarks such as T2I CompBench \cite{chen2023pixartalpha}.
+
+Building on this, \textbf{PIXART-$\Sigma$} advanced the design with a weak to strong training strategy \cite{chen2024pixartsigma}. This starts from a baseline checkpoint such as PIXART-$\alpha$ and strengthens the generator by adding higher quality images and more detailed captions \cite{chen2024pixartsigma}. PIXART-$\Sigma$ also introduced an efficient attention module for token compression, enabling ultra high resolution generation without the linear parameter growth of larger models \cite{chen2024pixartsigma}. As a result, a relatively small model of 0.6B parameters can still closely follow complex user prompts \cite{chen2024pixartsigma}.
+
+To improve compositionality in a pixel art model, we combine insights from both works. Focus on the multi head attention based fusion mechanism in the Diffusion Transformer, which models long range dependencies needed for detailed pixel arrangements and object placement \cite{chen2023pixartalpha}. Integrating PIXART-$\alpha$ design with PIXART-$\Sigma$ data refinement and weak to strong adaptation helps the model learn the logic of multiple objects and distinct attributes in one frame \cite{chen2023pixartalpha, chen2024pixartsigma}. This combined approach offers a path to generate high fidelity pixel art that follows complex semantic descriptions while remaining computationally efficient \cite{chen2023pixartalpha, chen2024pixartsigma}.
+
+\section{Related Research}
+% Placeholder for related research section
+
+\section{Method}
+% Placeholder for method
+
+\section{Experiment}
+% Placeholder for experiment section
+
+\printbibliography
+
+\end{document}
+
